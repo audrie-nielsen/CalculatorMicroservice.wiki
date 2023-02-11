@@ -33,13 +33,16 @@ When you send data to the server to be placed in the array, the server will resp
 An example of a full call to the program is as follows:
 
   socket.send(b"4.0")
+
   res = socket.recv()
 
 or...
 
   socket.send(('POP').encode('ASCII'))
+
   res = socket.recv().decode('ASCII'))
 
+UML Sequence Diagram
 <img width="507" alt="Screenshot 2023-02-10 at 7 25 21 PM" src="https://user-images.githubusercontent.com/122310331/218236629-b20a5583-6025-48d1-b9b0-d2cb9dc01880.png">
 
 
