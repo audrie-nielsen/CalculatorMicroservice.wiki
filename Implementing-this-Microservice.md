@@ -9,17 +9,19 @@ In order to send the data to the server to be saved into the array. Data sent to
    socket.send(('-6.9').encode('ASCII'))
 
    OPTION B:
-   socket.send(b"-6.9")
+   socket.send(b"1 + 4/2 - 9")
 
-After data has been sent to the server and the server has successfully saved the data to the array, a request can be made to return the last data that was added to the array (pop the stack). When this is done the data should be converted back into string. 
+NOTE: When sending an equation to the server: format subtraction with spaces between (eg. "1 - 2" instead of "1-2") to avoid the server confusing subtraction and negative numbers.
+
+After data has been sent to the server and the server has successfully saved the data to an array, a request can be made to return the last data that was added to one of the two arrays (pop the stack). When this is done the data should be converted back into string. POP EQUATION returns the last pushed equation and POP RESULT returns the last pushed result.
 
 Similarly to above, this can implemented in two ways:
 
   OPTION A:
-  socket.send(('POP').encode('ASCII'))
+  socket.send(('POP EQUATION').encode('ASCII'))
 
   OPTION B:
-  socket.send(b"POP")
+  socket.send(b"POP RESULT")
 
 RECEIVING DATA:
 When the server responds to the request, the response will be sent back in bytes. If the data is wanted as a string, it can be decoded as:
@@ -38,13 +40,9 @@ An example of a full call to the program is as follows:
 
 or...
 
-  socket.send(('POP').encode('ASCII'))
+  socket.send(('POP RESULT').encode('ASCII'))
 
   res = socket.recv().decode('ASCII'))
-
-UML Sequence Diagram
-
-<img width="507" alt="Screenshot 2023-02-10 at 7 25 21 PM" src="https://user-images.githubusercontent.com/122310331/218236629-b20a5583-6025-48d1-b9b0-d2cb9dc01880.png">
 
 
 
