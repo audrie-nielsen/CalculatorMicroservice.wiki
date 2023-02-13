@@ -3,15 +3,12 @@ This program uses PyZMQ, instructions for installing PyZMQ can be found at: http
 
 # CONNECTING TO THE SERVER:
 Including the following at the top of your code to connect to the server through sockets:
-
-> print("Connecting to server…")__
 > socket = context.socket(zmq.REQ)
 > socket.connect("tcp://localhost:5555")
 
 # REQUESTING DATA:
 This program saves data that is sent to it into an array until that data is requested back.
 Data sent to the server must be sent as bytes, to convert strings to bytes and send it to the server there are two options:
-
 > OPTION A:
 > socket.send(('-6.9').encode('ASCII'))
 
@@ -21,7 +18,6 @@ Data sent to the server must be sent as bytes, to convert strings to bytes and s
 After equation and result data has been sent to the server and the server has successfully saved the data to an array, a request can be made to return the last equation and result added to the array (pop the stack). When this is done the data will be sent back as a JSON.
 
 Similarly to above, this can implemented in two ways:
-
 > OPTION A:
 > socket.send(('POP').encode('ASCII'))
 
@@ -30,7 +26,6 @@ Similarly to above, this can implemented in two ways:
 
 # RECEIVING DATA:
 When the server responds to the request, the response will be sent back as a JSON. 
-
 > res = socket.recv_json()
 > print(res)
 
@@ -38,5 +33,5 @@ When the server responds to the request, the response will be sent back as a JSO
 
 If the array is empty the response JSON will be {"equation": "empty", "result": "empty"}
 
-When you send data to the server to be placed in the array, the server will respond back with 'b"Result added to the stack"'. You don't need to decode this unless you would like to print it out as a string, if you would like to do that. 
+When you send data to the server to be placed in the array, the server will respond back with 'b"Result added to the stack"'. You don't need to decode this unless you would like to print it out as a string. If you would like to do that: 
 > res = socket.recv().decode("ASCII")
