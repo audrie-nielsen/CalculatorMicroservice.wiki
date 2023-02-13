@@ -1,12 +1,12 @@
-# REQUIREMENTS TO USE:
+# Requirements/Setup
 This program uses PyZMQ, instructions for installing PyZMQ can be found at: https://zeromq.org/get-started/?language=python#
 
-# CONNECTING TO THE SERVER:
+# Connecting to the Server:
 Including the following at the top of your code to connect to the server through sockets:
 > socket = context.socket(zmq.REQ)
 > socket.connect("tcp://localhost:5555")
 
-# REQUESTING DATA:
+# Requesting Data:
 This program saves data that is sent to it into an array until that data is requested back.
 Data sent to the server must be sent as bytes, to convert strings to bytes and send it to the server there are two options:
 > OPTION A:
@@ -24,7 +24,7 @@ Similarly to above, this can implemented in two ways:
 > OPTION B:
 > socket.send(b"POP")
 
-# RECEIVING DATA:
+# Receiving Data:
 When the server responds to the request, the response will be sent back as a JSON. 
 > res = socket.recv_json()
 > print(res)
