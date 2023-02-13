@@ -4,7 +4,7 @@ This program uses PyZMQ, instructions for installing PyZMQ can be found at: http
 # CONNECTING TO THE SERVER:
 Including the following at the top of your code to connect to the server through sockets:
 
-> print("Connecting to server…")
+> print("Connecting to server…")__
 > socket = context.socket(zmq.REQ)
 > socket.connect("tcp://localhost:5555")
 
@@ -22,36 +22,21 @@ After equation and result data has been sent to the server and the server has su
 
 Similarly to above, this can implemented in two ways:
 
-  OPTION A:
-  socket.send(('POP').encode('ASCII'))
+> OPTION A:
+> socket.send(('POP').encode('ASCII'))
 
-  OPTION B:
-  socket.send(b"POP")
+> OPTION B:
+> socket.send(b"POP")
 
 # RECEIVING DATA:
 When the server responds to the request, the response will be sent back as a JSON. 
 
-res = socket.recv_json()
-print(res)
+> res = socket.recv_json()
+> print(res)
 
-Example Output: {"equation": "7 + 4 * 3", "result": "19"}
+> > Example Output: {"equation": "7 + 4 * 3", "result": "19"}
 
 If the array is empty the response JSON will be {"equation": "empty", "result": "empty"}
 
-When you send data to the server to be placed in the array, the server will respond back with 'b"Result added to the stack"'. You don't need to decode this unless you would like to print it out as a string. 
-
-An example of a full call to the program is as follows:
-
-socket.send('7 + 4 * 3'.encode('ASCII'))
-
-res = socket.recv()
-
-socket.send('19'.encode('ASCII'))
-
-res = socket.recv()
-
-or...
-
-socket.send(b"POP")
-
-res = socket.recv_json()
+When you send data to the server to be placed in the array, the server will respond back with 'b"Result added to the stack"'. You don't need to decode this unless you would like to print it out as a string, if you would like to do that. 
+> res = socket.recv().decode("ASCII")
