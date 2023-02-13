@@ -35,3 +35,4 @@ If the array is empty the response JSON will be {"equation": "empty", "result": 
 
 When you send data to the server to be placed in the array, the server will respond back with 'b"Result added to the stack"'. You don't need to decode this unless you would like to print it out as a string. If you would like to do that: 
 > res = socket.recv().decode("ASCII")
+> print(res)
