@@ -4,23 +4,19 @@ This program uses PyZMQ, instructions for installing PyZMQ can be found at: http
 # CONNECTING TO THE SERVER:
 Including the following at the top of your code to connect to the server through sockets:
 
-print("Connecting to server…")
+> print("Connecting to server…")
+> socket = context.socket(zmq.REQ)
+> socket.connect("tcp://localhost:5555")
 
-socket = context.socket(zmq.REQ)
-
-socket.connect("tcp://localhost:5555")
-
-# REQUESTING DATA
-***
-:
+# REQUESTING DATA:
 This program saves data that is sent to it into an array until that data is requested back.
 Data sent to the server must be sent as bytes, to convert strings to bytes and send it to the server there are two options:
 
-   OPTION A:
-   socket.send(('-6.9').encode('ASCII'))
+> OPTION A:
+> socket.send(('-6.9').encode('ASCII'))
 
-   OPTION B:
-   socket.send(b"1+4/2-9")
+> OPTION B:
+> socket.send(b"1+4/2-9")
 
 After equation and result data has been sent to the server and the server has successfully saved the data to an array, a request can be made to return the last equation and result added to the array (pop the stack). When this is done the data will be sent back as a JSON.
 
